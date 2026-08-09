@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "localcape",
+  "version": "${version}",
+
+  "name": "LocalCape",
+  "description": "Displays a local PNG cape on the player in single-player.",
+  "authors": ["xibau"],
+  "contact": {
+    "homepage": "https://github.com/xibau/LocalCape",
+    "sources": "https://github.com/xibau/LocalCape",
+    "issues": "https://github.com/xibau/LocalCape/issues"
+  },
+
+  "license": "LGPL-3.0-only",
+
+  "environment": "client",
+  "mixins": [
+    "localcape.mixins.json"
+  ],
+
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  }
+}

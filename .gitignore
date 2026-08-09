@@ -1,0 +1,41 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# Fabric Loom runtime
+run/
+logs/
+
+# IDEs and editors
+.idea/
+.vscode/
+.settings/
+bin/
+*.launch
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+
+# Java and JVM artifacts
+*.class
+hs_err_pid*
+replay_pid*
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local editor recovery data
+recovery/
