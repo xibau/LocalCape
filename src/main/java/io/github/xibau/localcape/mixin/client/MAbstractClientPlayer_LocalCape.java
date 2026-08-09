@@ -1,15 +1,24 @@
 package io.github.xibau.localcape.mixin.client;
 
 import io.github.xibau.localcape.client.LocalCapeClient;
+import net.minecraft.client.Options;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.options.OptionsSubScreen;
+import net.minecraft.client.gui.screens.options.SkinCustomizationScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.PlayerSkin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @Mixin(AbstractClientPlayer.class)
@@ -53,5 +62,34 @@ abstract class MMinecraft_LocalCapeReload {
     private void localcape$reloadLocalCape(CallbackInfoReturnable<CompletableFuture<Void>> cir) {
         Minecraft minecraft = (Minecraft) (Object) this;
         cir.getReturnValue().thenRun(() -> minecraft.execute(() -> LocalCapeClient.reloadLocalCape(minecraft)));
+    }
+}
+
+@Mixin(SkinCustomizationScreen.class)
+abstract class MSkinCustomizationScreen_LocalCape extends OptionsSubScreen {
+    protected MSkinCustomizationScreen_LocalCape(Screen lastScreen, Options options, Component title) {
+        super(lastScreen, options, title);
+    }
+
+    @Inject(method = "addOptions", at = @At("TAIL"))
+    private void localcape$addCapeSelector(CallbackInfo ci) {
+        List<String> capes = LocalCapeClient.getCapeNames();
+        if (capes.isEmpty()) {
+            Button selector = Button.builder(Component.translatable("options.localcape.empty"), button -> {}).build();
+            selector.active = false;
+            this.list.addBig(selector);
+            return;
+        }
+
+        String selected = LocalCapeClient.getSelectedCape();
+        if (!capes.contains(selected)) {
+            selected = capes.getFirst();
+            LocalCapeClient.selectCape(this.minecraft, selected);
+        }
+
+        this.list.addBig(CycleButton.builder(Component::literal, selected)
+                .withValues(capes)
+                .create(Component.translatable("options.localcape.cape"),
+                        (button, cape) -> LocalCapeClient.selectCape(this.minecraft, cape)));
     }
 }

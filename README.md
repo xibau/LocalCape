@@ -2,16 +2,19 @@
 
 [![Build](https://github.com/xibau/LocalCape/actions/workflows/building.yml/badge.svg)](https://github.com/xibau/LocalCape/actions/workflows/building.yml)
 
-LocalCape is a minimal, client-only Fabric mod for Minecraft 26.2. It displays a
-cape from the current Minecraft instance folder, allowing you to display any cape you want.
-This is purely local, single-player only.
+LocalCape is a minimal, client-only Fabric mod for Minecraft 26.2. It loads PNG
+capes from the current Minecraft instance and lets you select one in-game. The
+cape is applied locally in single-player; other players cannot see it.
 
 ## Features
 
-- Loads one local PNG from `capes/cape.png`.
+- Discovers PNG files in the `capes` directory.
+- Adds a **Local Cape** selector to **Options > Skin Customization**.
+- Remembers the selected filename between launches.
 - Applies the cape only to the local player in single-player.
 - Falls back to the vanilla cape when the file is missing or invalid.
 - Reloads the cape with Minecraft's `F3+T` resource reload.
+- Requires Fabric Loader only; Fabric API is not required.
 
 ## Requirements
 
@@ -24,16 +27,29 @@ This is purely local, single-player only.
 1. Install Fabric Loader for Minecraft 26.2.
 2. Put the LocalCape JAR in the instance's `mods` directory.
 3. Create a `capes` directory inside the Minecraft instance directory.
-4. Add a PNG named `cape.png` to that directory.
+4. Add one or more PNG capes to that directory.
+5. Open **Options > Skin Customization** and use **Local Cape** to choose a file.
 
 For Prism Launcher, the cape path is normally:
 
 ```text
-<Prism instance>/.minecraft/capes/cape.png
+<Prism instance>/.minecraft/capes/
 ```
 
-Replace or remove the PNG while Minecraft is running, then press `F3+T` to
-reload it. The cape is intentionally local: other players cannot see it.
+The selector scans the directory whenever Skin Customization opens. Reopen that
+screen after adding or removing files. If you replace the selected PNG while the
+game is running, press `F3+T` to reload it.
+
+The selected filename is stored in `config/localcape.txt`. If no selection has
+been saved, LocalCape defaults to `cape.png`.
+
+## Current limitations
+
+- PNG is the only listed image format; WebP is unsupported and JPEG lacks cape
+	transparency.
+- The selector displays filenames without previews.
+- There is no in-menu option to disable the local cape.
+- Capes are never distributed to or displayed by other players.
 
 ## Credits
 

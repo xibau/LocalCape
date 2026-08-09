@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "client.MAbstractClientPlayer_LocalCape",
-    "client.MMinecraft_LocalCapeReload"
+    "client.MMinecraft_LocalCapeReload",
+    "client.MSkinCustomizationScreen_LocalCape"
   ],
   "injectors": {
     "defaultRequire": 1

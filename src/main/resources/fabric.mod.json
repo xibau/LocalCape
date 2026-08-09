@@ -4,7 +4,7 @@
   "version": "${version}",
 
   "name": "LocalCape",
-  "description": "Displays a local PNG cape on the player in single-player.",
+  "description": "Select and display local PNG capes in single-player.",
   "authors": ["xibau"],
   "contact": {
     "homepage": "https://github.com/xibau/LocalCape",
