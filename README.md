@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/xibau/LocalCape/actions/workflows/building.yml/badge.svg)](https://github.com/xibau/LocalCape/actions/workflows/building.yml)
 
-LocalCape is a minimal, client-only Fabric mod for Minecraft 26.2. It loads PNG
+LocalCape is a minimal, client-only Fabric mod for Minecraft 26.2+. It loads PNG
 capes from the current Minecraft instance and lets you select one in-game. The
 cape is applied locally in single-player; other players cannot see it.
 
@@ -18,13 +18,13 @@ cape is applied locally in single-player; other players cannot see it.
 
 ## Requirements
 
-- Minecraft 26.2
-- Fabric Loader 0.19.3 or newer
+- Minecraft 26.2+
+- Fabric Loader 0.20.1 or newer
 - Java 25
 
 ## Installation and usage
 
-1. Install Fabric Loader for Minecraft 26.2.
+1. Install Fabric Loader.
 2. Put the LocalCape JAR in the instance's `mods` directory.
 3. Create a `capes` directory inside the Minecraft instance directory.
 4. Add one or more PNG capes to that directory.
